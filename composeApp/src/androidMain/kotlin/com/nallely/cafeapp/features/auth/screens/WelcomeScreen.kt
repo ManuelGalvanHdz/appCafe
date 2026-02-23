@@ -96,7 +96,7 @@ private fun WelcomeContent(
             colors = CardDefaults.cardColors(containerColor = Color.White),
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .offset(y = 250.dp) // 🔥 aquí controlas la posición exacta
+                .offset(y = 250.dp) //  aquí controlas la posición exacta
         ) {
             Image(
                 painter = painterResource(id = R.drawable.logo_lunch),

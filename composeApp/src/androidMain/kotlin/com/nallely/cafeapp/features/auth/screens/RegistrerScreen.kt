@@ -54,7 +54,7 @@ fun RegisterScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                // 🔙 Botón volver
+                // Botón volver
                 Text(
                     text = "← Volver",
                     modifier = Modifier
@@ -157,7 +157,7 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // 🔥 Botón sin lógica
+                //  Botón sin lógica
                 Button(
                     onClick = { /* aún no hay backend */ },
                     modifier = Modifier
