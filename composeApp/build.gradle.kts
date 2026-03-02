@@ -29,6 +29,8 @@ kotlin {
 
                 implementation(compose.materialIconsExtended)
 
+
+
                 // Navigation SOLO ANDROID
                 implementation("androidx.navigation:navigation-compose:2.7.7")
             }
