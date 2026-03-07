@@ -1,10 +1,9 @@
 package com.nallely.cafeapp.navigation
-import com.nallely.cafeapp.features.auth.screens.RegisterScreen
-import com.nallely.cafeapp.features.auth.screens.WelcomeScreen
-import com.nallely.cafeapp.features.auth.screens.LoginScreen
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.*
+import com.nallely.cafeapp.ui.screens.*
+
 @Composable
 fun App() {
 
@@ -12,38 +11,88 @@ fun App() {
 
     NavHost(
         navController = navController,
-        startDestination = "welcome"
+        startDestination = Routes.Welcome.route
     ) {
 
-        composable("welcome") {
+        // Welcome Screen
+        composable(Routes.Welcome.route) {
+
             WelcomeScreen(
+
                 onLoginClick = {
-                    navController.navigate("login")
+                    navController.navigate(Routes.Login.route)
                 },
+
                 onRegisterClick = {
-                    navController.navigate("register")
+                    navController.navigate(Routes.Register.route)
                 },
-                onForgotPasswordClick = {}
+
+                onForgotPasswordClick = {
+                    navController.navigate(Routes.Recover.route)
+                }
+
             )
+
         }
 
-        composable("login") {
+        // Login Screen
+        composable(Routes.Login.route) {
+
             LoginScreen(
+
+                onLogin = { correo, password ->
+
+                    // Ir al menú y eliminar historial
+                    navController.navigate(Routes.Home.route) {
+
+                        popUpTo(Routes.Welcome.route) {
+                            inclusive = true
+                        }
+
+                    }
+
+                },
+
                 onBackClick = {
                     navController.popBackStack()
                 }
+
             )
+
         }
 
-        composable(route = "register") {
+        // Register Screen
+        composable(Routes.Register.route) {
+
             RegisterScreen(
+
+                onRegister = { nombre, correo, password ->
+
+                    navController.navigate(Routes.Home.route) {
+
+                        popUpTo(Routes.Welcome.route) {
+                            inclusive = true
+                        }
+
+                    }
+
+                },
+
                 onBackClick = {
                     navController.popBackStack()
-                },
-                onLoginClick = {
-                    navController.navigate("login")
                 }
+
             )
+
         }
+
+        // Home / Menu Screen
+        composable(Routes.Home.route) {
+
+            MenuScreen()
+
+        }
+
     }
+
 }
